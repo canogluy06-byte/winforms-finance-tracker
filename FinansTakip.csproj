@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+
+    <RootNamespace>FinansTakip</RootNamespace>
+    <AssemblyName>FinansTakip</AssemblyName>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationDefaultFont>Segoe UI, 9pt</ApplicationDefaultFont>
+
+    <Product>Acme Finans Takip</Product>
+    <AssemblyTitle>Acme Finans Takip</AssemblyTitle>
+    <Company>ACME MÜHENDİSLİK</Company>
+    <Description>Taşınabilir çek, senet, ödeme ve ajanda takip asistanı</Description>
+    <Copyright>© ACME MÜHENDİSLİK</Copyright>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.10" />
+    <!--
+      Microsoft.Data.Sqlite 10.0.10 gecisli olarak SQLitePCLRaw 2.1.11 getiriyor;
+      o surumde bilinen bir guvenlik acigi var (GHSA-2m69-gcr7-jv3q).
+      3.0.5 acikca sabitlendi - uyumlulugu VACUUM INTO, UPSERT, INSERT OR IGNORE
+      ve Turkce karakter senaryolariyla sinandi.
+    -->
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\acme_logo.png" />
+    <EmbeddedResource Include="Assets\app.ico" />
+  </ItemGroup>
+
+  <!-- Kurulum sihirbazi ayri bir projedir, ana uygulamaya derlenmez. -->
+  <ItemGroup>
+    <Compile Remove="Kurulum\**" />
+    <EmbeddedResource Remove="Kurulum\**" />
+    <None Remove="Kurulum\**" />
+    <Compile Remove="Yayin\**" />
+    <EmbeddedResource Remove="Yayin\**" />
+    <None Remove="Yayin\**" />
+  </ItemGroup>
+
+</Project>

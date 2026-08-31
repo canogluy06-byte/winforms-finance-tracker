@@ -1,0 +1,38 @@
+
+bin/
+obj/
+out/
+publish/
+Yayin/
+Kurulum/
+KurulumCikti/
+*.user
+*.suo
+*.cache
+*.pdb
+*.exe
+*.dll
+.vs/
+packages/
+
+# ---- Gizli bilgiler / Secrets ----
+.env
+.env.*
+!.env.example
+config.local.*
+secrets.*
+
+# ---- Veri ----
+*.db
+*.sqlite*
+*.bak
+*.backup
+*.log
+uploads/
+data/auth.json
+
+# ---- Isletim sistemi ----
+Thumbs.db
+desktop.ini
+.DS_Store
+*.lnk
